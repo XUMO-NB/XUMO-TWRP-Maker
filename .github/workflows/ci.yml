@@ -1,0 +1,20 @@
+name: 源码检查
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  syntax:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 语法检查
+        run: |
+          python -m compileall -q app build_release.py package_source.py TwrpMaker.py
+      - name: 版本信息一致性
+        run: python -c "import sys; sys.path.insert(0,'.'); from app import version as v; print('version:', v.VERSION_STR); assert v.QQ_GROUP=='1082635912'"
