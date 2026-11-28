@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+wheels/
+buildwork/
+dist/
+build/*.ico
+build/*.png
+*.spec
+*.img
+*.bin
+*.log
+*.zip
