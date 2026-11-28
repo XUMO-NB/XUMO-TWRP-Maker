@@ -1,0 +1,65 @@
+name: 报告问题
+description: 刷机失败、生成异常或设备不启动
+title: "[问题] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。请尽量填全，信息不足很难定位。
+
+        **刷机有风险，请确认已备份原机分区。**
+  - type: input
+    id: tool-version
+    attributes:
+      label: 工具版本
+      description: 界面右上角显示的版本号，例如 v1.3.0
+      placeholder: v1.3.0
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: 手表型号
+      description: 例如 M12 / XH011 / JC02 PRO
+      placeholder: XH011
+    validations:
+      required: true
+  - type: input
+    id: source-recovery
+    attributes:
+      label: 原厂 recovery 来源
+      description: 完整 PAC 名或从哪台机器提取的，不要用跨机型的文件
+      placeholder: M12++HSC4.0+20250510.pac
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: 卡在哪一步
+      options:
+        - 生成镜像失败
+        - 刷入失败 / 卡在 99%
+        - 刷入成功但黑屏
+        - 能显示但触摸失灵
+        - 能进 TWRP 但分区挂载异常
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: 日志或报错
+      description: 刷机工具的输出、TWRP 的 /tmp/recovery.log。请先删除序列号等个人信息。
+      render: text
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 我已备份原机分区
+          required: true
+        - label: 我使用的是该机型自己的原厂 recovery
+          required: true
